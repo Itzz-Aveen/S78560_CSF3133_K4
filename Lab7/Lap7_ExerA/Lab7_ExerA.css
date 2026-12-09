@@ -1,0 +1,69 @@
+/* General page settings */
+html { scroll-behavior: smooth; }              /* smooth scrolling for the side nav links */
+body { font-family: Arial, sans-serif; margin: 0; }
+
+/* Side navigation: fixed vertical bar on the left  */
+.sidenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 100%;
+  background-color: #2e7d32;
+  padding-top: 20px;
+}
+.sidenav a {
+  display: block;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+}
+/* Hover effect */
+.sidenav a:hover {
+  background-color: #a5d6a7;
+  color: #1b5e20;
+}
+
+/*  Main content: margin equal to nav width so nothing is covered  */
+.main { margin-left: 160px; }
+.section { padding: 20px; }
+
+/* Banner: Error 1 and Error 2 fixed here  */
+.banner { position: relative; }                 /* Error 1: was static */
+.banner img { width: 100%; height: 300px; object-fit: fill; display: block; }
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: white;
+  padding: 10px 20px;
+  background-color: rgba(0, 0, 0, 0.5);       /* Error 2: was rgb(0, 0, 0) */
+  text-align: center;
+}
+
+/*  Slideshow: slides hidden by default, JavaScript shows one at a time  */
+.slide { display: none; }
+.slide img { width: 100%; height: 250px; object-fit: cover; }
+
+/*  Progress bar  */
+.progress-container { background: #e0e0e0; height: 20px; }
+.progress-bar { background: #4caf50; height: 100%; width: 0; }
+.message { color: #c62828; font-weight: bold; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/*  Collapsible FAQ  */
+.collapsible {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 12px;
+  text-align: left;
+  background-color: #c8e6c9;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.collapsible:hover { background-color: #a5d6a7; }
+.content { display: none; padding: 10px; background: #f1f1f1; }

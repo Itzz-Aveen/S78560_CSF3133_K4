@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoKampus Volunteer Day</title>
+  <!-- External stylesheet (Part 2, Step 8) -->
+  <link rel="stylesheet" href="lab7_ExerA.css">
+</head>
+<body>
+<!--
+    ERROR LIST (Part 1)
+    Error 1 (Line 8): .banner used position: static, so the absolutely positioned
+                      title was placed relative to the page, not the banner. Fixed with position: relative.
+    Error 2 (Line 12): background-color rgb(0, 0, 0) is solid black, not transparent.
+                      Fixed with rgba(0, 0, 0, 0.5).
+    Error 3 (Line 39): getElementsByClassName("slides") used the wrong class name.
+                      Fixed with "slide".
+    Error 4 (Line 45): slides[slideIndex] goes out of range because slideIndex runs from 1 to
+                      slides.length. Fixed with slides[slideIndex - 1].
+    Error 5 (Line 46): setTimeout(showSlides(), 3000) calls the function immediately, causing
+                      endless recursion. Fixed with setTimeout(showSlides, 3000).
+    Error 6 (Line 51): getElementById("Join") does not match id="join" (IDs are case-sensitive).
+                      Fixed: "join".
+    Error 7 (Line 52): progress less-than-or-equal 100 allowed the value to reach 110.
+                      Fixed with progress less-than 100.
+    Error 8 (Line 54): style.width = progress has no unit, so the browser ignores it.
+                      Fixed with progress + "%".
+    Error 9 (Line 58): querySelector("collapsible") is missing the dot for a class selector.
+                      Fixed with ".collapsible" (later changed to querySelectorAll).
+    Error 10 (Line 61): a single = assigns instead of comparing, so the panel never opens.
+                      Fixed with ===.
+-->
+
+<!-- Side navigation (Part 2, Step 5): fixed on the left  -->
+<nav class="sidenav" aria-label="Page sections">
+  <a href="#home">Home</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#progress">Registration</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<!--Main content: pushed right so the side nav does not cover it  -->
+<main class="main">
+
+  <!-- Banner with transparent text over the image -->
+  <header id="home" class="banner">
+    <img src="banner.jpg" alt="Students cleaning the beach">
+    <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+  </header>
+
+  <!-- Automatic slideshow -->
+  <section id="gallery" class="section">
+    <h2>Activity Gallery</h2>
+    <div class="slide"><img src="photo1.jpg" alt="Beach clean-up"></div>
+    <div class="slide"><img src="photo2.jpg" alt="Tree planting"></div>
+    <div class="slide"><img src="photo3.jpg" alt="Recycling booth"></div>
+  </section>
+
+  <!-- Volunteer progress bar with percentage text, Join and Reset buttons (Part 2, Step 6) -->
+  <section id="progress" class="section">
+    <h2>Volunteer Registration Progress</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+    <p>Progress: <span id="percent">0%</span></p>
+    <p id="message" class="message"></p>
+    <button id="join" type="button">Join as Volunteer</button>
+    <button id="reset" type="button">Reset</button>
+  </section>
+
+  <!-- FAQ: three collapsible items that open and close independently (Part 2, Step 7) -->
+  <section id="faq" class="section">
+    <h2>Frequently Asked Questions</h2>
+
+    <button class="collapsible" type="button">Who can join?</button>
+    <div class="content"><p>All UMT students are welcome.</p></div>
+
+    <button class="collapsible" type="button">What should I bring?</button>
+    <div class="content"><p>A water bottle, a hat and comfortable shoes. Gloves and bags are provided.</p></div>
+
+    <button class="collapsible" type="button">Will I get a certificate?</button>
+    <div class="content"><p>Yes. Every volunteer receives an e-certificate after the event.</p></div>
+  </section>
+
+</main>
+
+<!-- External JavaScript (Part 2, Step 8): loaded last so all elements already exist -->
+<script src="lab7_ExerA.js"></script>
+</body>
+</html>
