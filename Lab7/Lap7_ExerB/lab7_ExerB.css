@@ -1,0 +1,167 @@
+/* ===== General page settings ===== */
+html { scroll-behavior: smooth; }               /* smooth scrolling for nav links */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #222;
+}
+h2 { color: #0d47a1; }
+
+/* ===== Side navigation: fixed vertical bar on the left ===== */
+.sidenav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 160px;
+    height: 100%;
+    background-color: #0d47a1;
+    padding-top: 20px;
+}
+.sidenav a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+}
+/* Hover effect */
+.sidenav a:hover {
+    background-color: #ffb300;
+    color: #0d47a1;
+}
+
+/* ===== Main content: left margin equal to nav width so nothing is covered ===== */
+.main { margin-left: 160px; }
+.section { padding: 30px; }
+
+/* ===== Banner with semi-transparent text overlay ===== */
+.banner { position: relative; }                  /* the overlay is positioned inside this box */
+.banner img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);          /* centres the overlay */
+    background-color: rgba(0, 0, 0, 0.55);     /* semi-transparent black */
+    color: white;
+    padding: 15px 30px;
+    text-align: center;
+    border-radius: 8px;
+}
+.banner-text h1 { margin: 0 0 5px; }
+.banner-text p { margin: 0; }
+
+/* ===== Profile card ===== */
+.card {
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;                          /* makes the image round */
+    object-fit: cover;
+}
+.card h3 { margin: 10px 0 0; }
+.card-title { color: #757575; margin-top: 5px; }
+.social a {
+    display: inline-block;
+    margin: 5px 6px 15px;
+    color: #0d47a1;
+    text-decoration: none;
+}
+.social a:hover { text-decoration: underline; }
+
+/* ===== Shared button style (Contact and Sign Up) ===== */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #0d47a1;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.btn:hover { background-color: #1565c0; }
+
+/* ===== Progress bar ===== */
+.progress-box { max-width: 500px; }
+.progress-container {
+    background: #e0e0e0;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-bar {
+    background: #43a047;
+    height: 100%;
+    width: 0;
+    transition: width 0.3s;                      /* smooth growth */
+}
+.message { color: #2e7d32; font-weight: bold; }
+
+/* ===== Form on image ===== */
+.form-bg {
+    background-image: url("join-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 500px;
+    padding: 40px;
+    border-radius: 8px;
+}
+.form-container {
+    max-width: 350px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9); /* light box so text stays readable */
+    border-radius: 8px;
+}
+.form-container h3 { margin-top: 0; }
+.form-container label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* ===== Media query: screens narrower than 768px ===== */
+@media (max-width: 767px) {
+    /* Side nav becomes a horizontal bar at the top */
+    .sidenav {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding-top: 0;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .sidenav a { padding: 12px 15px; }
+
+    /* Content uses the full width */
+    .main { margin-left: 0; }
+    .section { padding: 15px; }
+
+    /* Form stays readable */
+    .form-bg { padding: 15px; min-height: auto; }
+    .form-container { max-width: 100%; }
+
+    .banner img { height: 220px; }
+    .banner-text { width: 80%; padding: 10px; }
+}

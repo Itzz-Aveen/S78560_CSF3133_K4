@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KampusFit Club Membership</title>
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="lab7_ExerB.css">
+</head>
+<body>
+
+    <!--  2. Side navigation: fixed on the left, links to About, Coach and Join -->
+    <nav class="sidenav" aria-label="Page sections">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#coach">Coach</a>
+        <a href="#join">Join</a>
+    </nav>
+
+    <!-- Main content: margin on the left so the side nav does not cover it -->
+    <main class="main">
+
+        <!-- 1. Transparent image text: banner with a semi-transparent overlay -->
+        <header id="home" class="banner">
+            <img src="banner.jpg" alt="Students exercising together in a gym">
+            <div class="banner-text">
+                <h1>KampusFit Club</h1>
+                <p>Stronger together, one workout at a time.</p>
+            </div>
+        </header>
+
+        <!-- About section  -->
+        <section id="about" class="section">
+            <h2>About Us</h2>
+            <p>
+                KampusFit is a student fitness club that welcomes everyone, from complete
+                beginners to experienced athletes. We run weekly sessions in gym training,
+                futsal, badminton, yoga and running, all led by trained student coaches.
+            </p>
+            <p>
+                Membership is free for all students. Join us to stay active, meet new
+                friends and take a break from your studies.
+            </p>
+        </section>
+
+        <!-- 3. Profile card for the coach -->
+        <section id="coach" class="section">
+            <h2>Meet Our Coach</h2>
+            <div class="card">
+                <img src="coach.jpg" alt="Portrait of Coach Amir">
+                <h3>Amir Hakim</h3>
+                <p class="card-title">Head Coach and Fitness Trainer</p>
+                <p>
+                    Amir has five years of coaching experience and specialises in strength
+                    training and beginner-friendly workouts.
+                </p>
+                <!-- Social media links -->
+                <div class="social">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+                </div>
+                <button id="contactBtn" class="btn" type="button">Contact</button>
+            </div>
+        </section>
+
+        <!--Join section: progress bar above a form placed on a background image -->
+        <section id="join" class="section join-section">
+            <h2>Join KampusFit</h2>
+
+            <!-- 5. Progress bar: grows by 25% for each filled field -->
+            <div class="progress-box">
+                <div class="progress-container">
+                    <div class="progress-bar" id="bar"></div>
+                </div>
+                <p>Form completed: <span id="percent">0%</span></p>
+                <p id="message" class="message"></p>
+            </div>
+
+            <!-- 4. Form on image: all fields are required -->
+            <div class="form-bg">
+                <form id="signupForm" class="form-container">
+                    <h3>Sign Up</h3>
+
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="012-3456789" required>
+
+                    <label for="activity">Preferred Activity</label>
+                    <select id="activity" name="activity" required>
+                        <option value="">-- Choose an activity --</option>
+                        <option value="gym">Gym Training</option>
+                        <option value="futsal">Futsal</option>
+                        <option value="badminton">Badminton</option>
+                        <option value="yoga">Yoga</option>
+                        <option value="running">Running</option>
+                    </select>
+
+                    <button type="submit" class="btn">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- External JavaScript: loaded last so all elements already exist -->
+    <script src="lab7_ExerB.js"></script>
+</body>
+</html>
